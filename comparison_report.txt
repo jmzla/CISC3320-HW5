@@ -1,0 +1,52 @@
+CISC 3320 - Homework 5
+Memory Allocator Comparison Report
+Author: Jiaming Zhu
+
+1. Test Results
+
+I tested first-fit, best-fit, and worst-fit using the same nine-step example from Lecture 10. The memory pool size was 1000 bytes.
+
+First-Fit:
+- Used memory: 730 bytes
+- Free memory: 270 bytes
+- Number of holes: 2
+- Largest hole: 250 bytes
+- External fragmentation: 7.4%
+
+Best-Fit:
+- Used memory: 730 bytes
+- Free memory: 270 bytes
+- Number of holes: 2
+- Largest hole: 250 bytes
+- External fragmentation: 7.4%
+
+Worst-Fit:
+- Used memory: 730 bytes
+- Free memory: 270 bytes
+- Number of holes: 2
+- Largest hole: 200 bytes
+- External fragmentation: 25.9%
+
+2. Comparison
+
+First-fit and best-fit produced the same results in this test. Worst-fit produced more external fragmentation.
+
+All three policies failed to allocate block G, which required 260 bytes. Although there were 270 bytes of free memory, none of the free blocks was large enough.
+
+3. Fragmentation
+
+External fragmentation is calculated using:
+
+Fragmentation = (1 - Largest Hole / Total Free Memory) * 100
+
+If there is no free memory, fragmentation is reported as 0%.
+
+4. Additional Tests
+
+I also tested exact fit, coalescing, duplicate names, invalid sizes, out of memory, unknown names, and double free.
+
+All tests passed. Invalid operations did not change the memory blocks. After freeing all allocated blocks in the coalescing test, the memory pool returned to one free block of 1000 bytes.
+
+5. Conclusion
+
+The simulator successfully supports all three allocation policies. First-fit and best-fit performed better than worst-fit in this test. However, different allocation requests may produce different results.
